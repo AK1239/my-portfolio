@@ -11,6 +11,7 @@ import {
   PiExportDuotone,
 } from "react-icons/pi";
 import StoreButtons from "../components/StoreButtons";
+import { trackPesaTrackPageView } from "../analytics/index.js";
 import { PESATRACK_LINKS, PESATRACK_FEATURES } from "../data/pesatrack";
 
 const FEATURE_ICONS = {
@@ -32,6 +33,7 @@ const fadeUp = {
 const PesaTrackPage = () => {
   useEffect(() => {
     document.title = "PesaTrack | Private Expense Tracker";
+    trackPesaTrackPageView();
     return () => {
       document.title = "Akil Khatri | Full Stack Software Developer";
     };

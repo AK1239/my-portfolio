@@ -73,7 +73,7 @@ const IntelyflowPage = () => {
                 IntelyFlow
               </h1>
               <p className="text-lg text-white/70 leading-relaxed mb-8 max-w-lg">
-                Sales, inventory, customers, finances, operations, and logistics — brought together
+                Sales, inventory, customers, finances, operations, and logistics, brought together
                 in one platform for retail, wholesale, and transport businesses.
               </p>
               <StoreButtons

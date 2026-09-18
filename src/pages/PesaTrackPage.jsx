@@ -11,7 +11,7 @@ import {
   PiExportDuotone,
 } from "react-icons/pi";
 import StoreButtons from "../components/StoreButtons";
-import { trackPesaTrackPageView } from "../analytics/index.js";
+import { trackPesaTrackPageView, PAGES, PRODUCTS } from "../analytics/index.js";
 import { PESATRACK_LINKS, PESATRACK_FEATURES } from "../data/pesatrack";
 
 const FEATURE_ICONS = {
@@ -82,6 +82,8 @@ const PesaTrackPage = () => {
                 playStore={PESATRACK_LINKS.playStore}
                 appStore={PESATRACK_LINKS.appStore}
                 size="large"
+                product={PRODUCTS.PESATRACK}
+                page={PAGES.PESATRACK}
               />
               <div className="flex flex-wrap gap-2 mt-8">
                 {["Flutter", "Riverpod", "Offline-first", "iOS & Android"].map((tag) => (

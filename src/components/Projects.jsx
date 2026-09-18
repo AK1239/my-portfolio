@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaGithub, FaExternalLinkAlt, FaGooglePlay, FaApple } from "react-icons/fa";
+import { trackStoreClick, PAGES, PRODUCTS, STORES } from "../analytics/index.js";
 
 const projects = [
   {
@@ -27,6 +28,7 @@ const projects = [
       "https://play.google.com/store/apps/details?id=com.akil.financetracker.finance_tracker",
     appStoreLink: "https://apps.apple.com/tz/app/pesatrack/id6805447133",
     detailPageLink: "/pesatrack",
+    analyticsProduct: PRODUCTS.PESATRACK,
     techStack: ["Flutter", "Riverpod"],
   },
   {
@@ -177,6 +179,15 @@ const Projects = () => {
                       href={project.playStoreLink}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => {
+                        if (project.analyticsProduct) {
+                          trackStoreClick({
+                            store: STORES.GOOGLE_PLAY,
+                            product: project.analyticsProduct,
+                            page: PAGES.PORTFOLIO_PROJECTS,
+                          });
+                        }
+                      }}
                       className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors duration-300"
                     >
                       <FaGooglePlay /> Google Play
@@ -187,6 +198,15 @@ const Projects = () => {
                       href={project.appStoreLink}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => {
+                        if (project.analyticsProduct) {
+                          trackStoreClick({
+                            store: STORES.APP_STORE,
+                            product: project.analyticsProduct,
+                            page: PAGES.PORTFOLIO_PROJECTS,
+                          });
+                        }
+                      }}
                       className="flex items-center gap-2 px-4 py-2 live-demo-button"
                     >
                       <FaApple /> App Store

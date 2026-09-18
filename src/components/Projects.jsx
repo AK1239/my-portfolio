@@ -11,8 +11,9 @@ const projects = [
     image: "/images/intelyflow.png",
     githubLink: null,
     liveLink: "https://youtu.be/mFLLd6l4kew",
-    websiteLink: "https://intelyflow.com/",
-    techStack: ["React", "Express", "Node.js", "PostgreSQL"],
+    detailPageLink: "/intelyflow",
+    showViewProject: true,
+    techStack: ["React", "Express", "Node.js", "PostgreSQL", "Flutter"],
   },
   {
     id: 5,

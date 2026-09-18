@@ -18,9 +18,18 @@ Complete these steps in [Google Analytics](https://analytics.google.com) before 
 | Where | Variable | Value |
 |-------|----------|--------|
 | Local dev | `.env.local` (not committed) | `VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX` |
-| Netlify | Site settings → Environment variables | Same name and value for Production (and Deploy previews if you want) |
+| Netlify | Site configuration → Environment variables | Same name and value for **Production** |
 
-Redeploy the site after adding the Netlify variable.
+### Netlify (required for production tracking)
+
+1. [Netlify dashboard](https://app.netlify.com) → your site → **Site configuration** → **Environment variables**.
+2. Add **`VITE_GA_MEASUREMENT_ID`** = your web stream Measurement ID.
+3. Scope: **Production** (optional: Deploy previews).
+4. **Trigger deploy → Deploy site** so Vite picks up the variable at build time.
+
+Without this variable, the analytics module no-ops in production builds.
+
+Full verification steps: [pesatrack-analytics-testing.md](./pesatrack-analytics-testing.md).
 
 ## 3. Custom dimensions (event-scoped)
 

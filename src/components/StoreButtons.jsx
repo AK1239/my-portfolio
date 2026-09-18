@@ -1,6 +1,6 @@
 import { FaGooglePlay, FaApple } from "react-icons/fa";
-import { trackStoreClick } from "../analytics/index.js";
-import { STORES } from "../analytics/constants.js";
+import { trackStoreClick } from "../measurement/index.js";
+import { STORES } from "../measurement/constants.js";
 
 /**
  * @param {{

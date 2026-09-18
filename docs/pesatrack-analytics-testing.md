@@ -131,3 +131,5 @@ After Netlify deploy:
 | No events on production | Netlify env var + redeploy; view page source/build—not required to see ID in HTML, but build must run after env add. |
 | DebugView empty | GA Debugger extension on; use same GA property as Measurement ID. |
 | Double page views | Ensure manual gtag snippet is **not** in `index.html` (app uses `react-ga4` only). |
+| `ERR_BLOCKED_BY_CLIENT` on `/src/.../events.js` | Ad blocker blocked a path containing `analytics`. Code lives under `src/measurement/`; disable the blocker for localhost or test in Incognito without extensions. |
+| MetaMask / `contentscript.js` warnings | Browser extension noise; not from this site. |

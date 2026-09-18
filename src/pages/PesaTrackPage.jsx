@@ -11,7 +11,7 @@ import {
   PiExportDuotone,
 } from "react-icons/pi";
 import StoreButtons from "../components/StoreButtons";
-import { trackPesaTrackPageView, PAGES, PRODUCTS } from "../analytics/index.js";
+import { trackPesaTrackPageView, PAGES, PRODUCTS } from "../measurement/index.js";
 import { PESATRACK_LINKS, PESATRACK_FEATURES } from "../data/pesatrack";
 
 const FEATURE_ICONS = {

@@ -5,7 +5,7 @@ import { captureSessionAttribution, trackPageView } from "./index.js";
 /**
  * Sends GA4 page_view on SPA route changes and captures UTMs when present in the URL.
  */
-const AnalyticsRouteListener = () => {
+const MeasurementRouteListener = () => {
   const location = useLocation();
 
   useEffect(() => {
@@ -17,4 +17,4 @@ const AnalyticsRouteListener = () => {
   return null;
 };
 
-export default AnalyticsRouteListener;
+export default MeasurementRouteListener;

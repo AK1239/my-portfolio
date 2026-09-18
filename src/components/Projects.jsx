@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaGithub, FaExternalLinkAlt, FaGooglePlay, FaApple } from "react-icons/fa";
-import { trackStoreClick, PAGES, PRODUCTS, STORES } from "../analytics/index.js";
+import { trackStoreClick, PAGES, PRODUCTS, STORES } from "../measurement/index.js";
 
 const projects = [
   {

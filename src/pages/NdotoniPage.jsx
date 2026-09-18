@@ -11,6 +11,7 @@ import {
   PiShieldCheckDuotone,
 } from "react-icons/pi";
 import StoreButtons from "../components/StoreButtons";
+import { PAGES, PRODUCTS } from "../measurement/index.js";
 import { NDOTONI_FEATURES, NDOTONI_LINKS } from "../data/ndotoni";
 
 const FEATURE_ICONS = {
@@ -80,6 +81,8 @@ const NdotoniPage = () => {
                 playStore={NDOTONI_LINKS.playStore}
                 appStore={NDOTONI_LINKS.appStore}
                 size="large"
+                product={PRODUCTS.NDOTONI}
+                page={PAGES.NDOTONI}
               />
               <div className="flex flex-wrap gap-2 mt-8">
                 {["React", "TypeScript", "AWS Lambda", "iOS & Android"].map((tag) => (

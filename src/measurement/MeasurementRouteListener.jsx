@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { captureSessionAttribution, trackPageView } from "./index.js";
+import { PRODUCT_ROUTE_MAP } from "./constants.js";
+import { captureSessionAttribution } from "./utm.js";
+import { trackPageView, trackProductPageView } from "./events.js";
 
 /**
- * Sends GA4 page_view on SPA route changes and captures UTMs when present in the URL.
+ * Sends GA4 page_view on SPA route changes, captures UTMs, and product_page_view on product routes.
  */
 const MeasurementRouteListener = () => {
   const location = useLocation();
@@ -12,6 +14,11 @@ const MeasurementRouteListener = () => {
     captureSessionAttribution(location.search);
     const pathWithSearch = `${location.pathname}${location.search}`;
     trackPageView(pathWithSearch);
+
+    const product = PRODUCT_ROUTE_MAP[location.pathname];
+    if (product) {
+      trackProductPageView({ product, page: product });
+    }
   }, [location.pathname, location.search]);
 
   return null;

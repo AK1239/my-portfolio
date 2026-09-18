@@ -35,6 +35,8 @@ export {
   PRODUCTS,
   STORES,
   PAGES,
+  LINK_TYPES,
+  PRODUCT_ROUTE_MAP,
 } from "./constants.js";
 
 export {
@@ -44,4 +46,10 @@ export {
   getAttributionEventParams,
 } from "./utm.js";
 
-export { trackPageView, trackPesaTrackPageView, trackStoreClick } from "./events.js";
+export {
+  trackPageView,
+  trackProductPageView,
+  trackPesaTrackPageView,
+  trackStoreClick,
+  trackOutboundClick,
+} from "./events.js";

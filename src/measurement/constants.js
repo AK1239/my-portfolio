@@ -8,14 +8,19 @@ export const isAnalyticsConfigured = () =>
 export const ATTRIBUTION_STORAGE_KEY = "marketing_attribution";
 
 export const ANALYTICS_EVENTS = {
+  /** Primary product landing page event (all products) */
+  PRODUCT_PAGE_VIEW: "product_page_view",
+  /** Legacy PesaTrack event — kept for existing reports & funnels */
   PESATRACK_PAGE_VIEW: "pesatrack_page_view",
   STORE_CLICK: "store_click",
+  OUTBOUND_CLICK: "outbound_click",
 };
 
 export const ANALYTICS_PARAMS = {
   PAGE: "page",
   PRODUCT: "product",
   STORE: "store",
+  LINK_TYPE: "link_type",
   UTM_SOURCE: "utm_source",
   UTM_MEDIUM: "utm_medium",
   UTM_CAMPAIGN: "utm_campaign",
@@ -26,6 +31,9 @@ export const ANALYTICS_PARAMS = {
 export const PRODUCTS = {
   PESATRACK: "pesatrack",
   NDOTONI: "ndotoni",
+  INTELYFLOW: "intelyflow",
+  NETWORK_MONITORING: "network_monitoring",
+  PORTFOLIO: "portfolio",
 };
 
 export const STORES = {
@@ -33,7 +41,27 @@ export const STORES = {
   APP_STORE: "app_store",
 };
 
+/** Where the user clicked (context), not the URL path */
 export const PAGES = {
   PESATRACK: "pesatrack",
+  NDOTONI: "ndotoni",
+  INTELYFLOW: "intelyflow",
   PORTFOLIO_PROJECTS: "portfolio_projects",
+  PORTFOLIO_FOOTER: "portfolio_footer",
+};
+
+export const LINK_TYPES = {
+  GITHUB: "github",
+  WEBSITE: "website",
+  LIVE_DEMO: "live_demo",
+  VIEW_PROJECT: "view_project",
+  PROJECT_CARD_IMAGE: "project_card_image",
+  SEE_ALL_GITHUB: "see_all_github",
+};
+
+/** SPA routes that represent a product detail page */
+export const PRODUCT_ROUTE_MAP = {
+  "/pesatrack": PRODUCTS.PESATRACK,
+  "/ndotoni": PRODUCTS.NDOTONI,
+  "/intelyflow": PRODUCTS.INTELYFLOW,
 };

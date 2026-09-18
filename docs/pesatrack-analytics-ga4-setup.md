@@ -49,6 +49,8 @@ Register these so `store_click` and campaign breakdowns appear in reports (Event
 
 Note: Standard acquisition reports still use session campaign from landing URLs; these dimensions help Explorations and event-level breakdowns.
 
+Event names and parameters for all projects: [analytics-events-reference.md](./analytics-events-reference.md).
+
 ## 4. Key event (conversion)
 
 **Admin** → **Events** → find **`store_click`** after you have sent test events from the site (or add via **Create event** if needed).

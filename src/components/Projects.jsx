@@ -1,7 +1,16 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaGithub, FaExternalLinkAlt, FaGooglePlay, FaApple } from "react-icons/fa";
-import { trackStoreClick, PAGES, PRODUCTS, STORES } from "../measurement/index.js";
+import {
+  trackStoreClick,
+  trackOutboundClick,
+  PAGES,
+  PRODUCTS,
+  STORES,
+  LINK_TYPES,
+} from "../measurement/index.js";
+import { INTELYFLOW_LINKS } from "../data/intelyflow.js";
+import { NDOTONI_LINKS } from "../data/ndotoni.js";
 
 const projects = [
   {
@@ -11,9 +20,13 @@ const projects = [
       "An intelligent stock and POS management system used to track inventory, make sales and get intelligent insights regarding your business. Transform your business with comprehensive modular platform featuring real-time analytics.",
     image: "/images/intelyflow.png",
     githubLink: null,
-    liveLink: "https://youtu.be/mFLLd6l4kew",
+    liveLink: INTELYFLOW_LINKS.demo,
+    websiteLink: INTELYFLOW_LINKS.website,
+    playStoreLink: INTELYFLOW_LINKS.playStore,
+    appStoreLink: INTELYFLOW_LINKS.appStore,
     detailPageLink: "/intelyflow",
     showViewProject: true,
+    analyticsProduct: PRODUCTS.INTELYFLOW,
     techStack: ["React", "Express", "Node.js", "PostgreSQL", "Flutter"],
   },
   {
@@ -39,6 +52,7 @@ const projects = [
     image: "/images/network-monitoring.webp",
     githubLink: "https://github.com/AK1239/network-ping-app",
     liveLink: "https://youtu.be/y7o3MDPGLYY",
+    analyticsProduct: PRODUCTS.NETWORK_MONITORING,
     techStack: ["React", "Express", "PostgreSQL", "Node.js"],
   },
   {
@@ -48,9 +62,12 @@ const projects = [
       "A mobile-first property rental platform built for Tanzania. Find verified rentals, browse listings on an interactive map, message landlords directly, and list your own property — all in one place.",
     image: "/images/ndotoni.jpg",
     githubLink: null,
-    liveLink: "https://ndotoni.com",
+    liveLink: NDOTONI_LINKS.website,
+    playStoreLink: NDOTONI_LINKS.playStore,
+    appStoreLink: NDOTONI_LINKS.appStore,
     detailPageLink: "/ndotoni",
     showViewProject: true,
+    analyticsProduct: PRODUCTS.NDOTONI,
     techStack: ["React", "TypeScript", "AWS Lambda"],
   },
   // {
@@ -61,6 +78,7 @@ const projects = [
   //   image: "/images/neutralfy.png",
   //   githubLink: "https://github.com/askmgm/neutralfy",
   //   liveLink: "https://neutralfy.com",
+  //   analyticsProduct: "neutralfy",
   //   techStack: ["React", "Express", "MySQL", "Node.js"],
   // },
   // {
@@ -71,9 +89,34 @@ const projects = [
   //   image: "/images/sansum-investment.webp",
   //   githubLink: "https://github.com/AK1239/sansum-investment",
   //   liveLink: "https://sansuminvestment.netlify.app",
+  //   analyticsProduct: "sansum_investment",
   //   techStack: ["HTML", "CSS", "JavaScript"],
   // },
 ];
+
+const portfolioContext = PAGES.PORTFOLIO_PROJECTS;
+
+function trackProjectOutbound(project, linkType) {
+  if (!project.analyticsProduct) {
+    return;
+  }
+  trackOutboundClick({
+    product: project.analyticsProduct,
+    page: portfolioContext,
+    linkType,
+  });
+}
+
+function trackProjectStoreClick(project, store) {
+  if (!project.analyticsProduct) {
+    return;
+  }
+  trackStoreClick({
+    store,
+    product: project.analyticsProduct,
+    page: portfolioContext,
+  });
+}
 
 const Projects = () => {
   return (
@@ -108,6 +151,7 @@ const Projects = () => {
                 {project.detailPageLink ? (
                   <Link
                     to={project.detailPageLink}
+                    onClick={() => trackProjectOutbound(project, LINK_TYPES.PROJECT_CARD_IMAGE)}
                     className="block overflow-hidden rounded-xl shadow-lg cursor-pointer"
                   >
                     <img
@@ -149,6 +193,7 @@ const Projects = () => {
                   {project.showViewProject && project.detailPageLink && (
                     <Link
                       to={project.detailPageLink}
+                      onClick={() => trackProjectOutbound(project, LINK_TYPES.VIEW_PROJECT)}
                       className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors duration-300"
                     >
                       <FaExternalLinkAlt /> View Project
@@ -159,6 +204,7 @@ const Projects = () => {
                       href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackProjectOutbound(project, LINK_TYPES.GITHUB)}
                       className="flex items-center gap-2 px-4 py-2 github-button"
                     >
                       <FaGithub /> GitHub
@@ -169,6 +215,7 @@ const Projects = () => {
                       href={project.websiteLink}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackProjectOutbound(project, LINK_TYPES.WEBSITE)}
                       className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors duration-300"
                     >
                       <FaExternalLinkAlt /> Website
@@ -179,15 +226,7 @@ const Projects = () => {
                       href={project.playStoreLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => {
-                        if (project.analyticsProduct) {
-                          trackStoreClick({
-                            store: STORES.GOOGLE_PLAY,
-                            product: project.analyticsProduct,
-                            page: PAGES.PORTFOLIO_PROJECTS,
-                          });
-                        }
-                      }}
+                      onClick={() => trackProjectStoreClick(project, STORES.GOOGLE_PLAY)}
                       className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors duration-300"
                     >
                       <FaGooglePlay /> Google Play
@@ -198,15 +237,7 @@ const Projects = () => {
                       href={project.appStoreLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => {
-                        if (project.analyticsProduct) {
-                          trackStoreClick({
-                            store: STORES.APP_STORE,
-                            product: project.analyticsProduct,
-                            page: PAGES.PORTFOLIO_PROJECTS,
-                          });
-                        }
-                      }}
+                      onClick={() => trackProjectStoreClick(project, STORES.APP_STORE)}
                       className="flex items-center gap-2 px-4 py-2 live-demo-button"
                     >
                       <FaApple /> App Store
@@ -217,6 +248,7 @@ const Projects = () => {
                       href={project.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackProjectOutbound(project, LINK_TYPES.LIVE_DEMO)}
                       className="flex items-center gap-2 px-4 py-2 live-demo-button"
                     >
                       <FaExternalLinkAlt /> Live Demo
@@ -240,6 +272,13 @@ const Projects = () => {
             href="https://github.com/AK1239"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackOutboundClick({
+                product: PRODUCTS.PORTFOLIO,
+                page: PAGES.PORTFOLIO_FOOTER,
+                linkType: LINK_TYPES.SEE_ALL_GITHUB,
+              })
+            }
             className="inline-flex items-center gap-3 px-6 py-4 bg-linear-to-r from-blue-600 to-blue-700 text-white text-base font-medium rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
           >
             <FaGithub className="text-xl" />

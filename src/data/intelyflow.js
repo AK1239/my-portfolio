@@ -1,8 +1,10 @@
 export const INTELYFLOW_LINKS = {
-  website: "https://intelyflow.com/",
+  website: "https://intelyflow.com/?utm_medium=web&mkt=Ae42M0QB",
   demo: "https://youtu.be/mFLLd6l4kew",
-  playStore: "https://play.google.com/store/apps/details?id=com.intelyflow.app",
-  appStore: "https://apps.apple.com/app/id6804199674",
+  playStore:
+    "https://play.google.com/store/apps/details?id=com.intelyflow.app&utm_medium=web&mkt=CzwG6oy2",
+  appStore:
+    "https://apps.apple.com/app/id6804199674?utm_medium=web&mkt=vcowCo5e",
 };
 
 export const INTELYFLOW_FEATURES = [

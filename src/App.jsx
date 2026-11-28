@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop.jsx";
 import MeasurementRouteListener from "./measurement/MeasurementRouteListener.jsx";
 import HomePage from "./pages/HomePage";
 import PesaTrackPage from "./pages/PesaTrackPage";
@@ -8,6 +9,7 @@ import IntelyflowPage from "./pages/IntelyflowPage";
 function App() {
   return (
     <>
+      <ScrollToTop />
       <MeasurementRouteListener />
       <Routes>
         <Route path="/" element={<HomePage />} />

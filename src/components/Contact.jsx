@@ -3,6 +3,12 @@ import { motion } from "framer-motion";
 import { FaEnvelope } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import emailjs from "@emailjs/browser";
+import {
+  CONTACT_METHODS,
+  PAGES,
+  trackContactClick,
+  trackContactFormSubmit,
+} from "../measurement/index.js";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -36,6 +42,7 @@ const Contact = () => {
       );
 
       setStatus("success");
+      trackContactFormSubmit();
       setFormData({ name: "", email: "", message: "" });
 
       // Clear success message after 5 seconds
@@ -165,6 +172,7 @@ const Contact = () => {
               <div className="space-y-6">
                 <a
                   href="mailto:akilkhatri235@gmail.com"
+                  onClick={() => trackContactClick({ method: CONTACT_METHODS.EMAIL, page: PAGES.PORTFOLIO_CONTACT })}
                   className="flex items-center gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors group"
                 >
                   <div className="bg-blue-100 p-3 rounded-full group-hover:bg-blue-200 transition-colors">
@@ -178,6 +186,7 @@ const Contact = () => {
 
                 <a
                   href="https://x.com/_akil_khatri"
+                  onClick={() => trackContactClick({ method: CONTACT_METHODS.X, page: PAGES.PORTFOLIO_CONTACT })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 p-4 rounded-lg hover:bg-gray-50 transition-colors group"

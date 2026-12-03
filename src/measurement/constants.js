@@ -14,6 +14,11 @@ export const ANALYTICS_EVENTS = {
   PESATRACK_PAGE_VIEW: "pesatrack_page_view",
   STORE_CLICK: "store_click",
   OUTBOUND_CLICK: "outbound_click",
+  /** Email / LinkedIn / GitHub / X click (a way to reach Akil) */
+  CONTACT_CLICK: "contact_click",
+  /** Contact form sent successfully */
+  CONTACT_FORM_SUBMIT: "contact_form_submit",
+  CV_DOWNLOAD: "cv_download",
 };
 
 export const ANALYTICS_PARAMS = {
@@ -21,6 +26,7 @@ export const ANALYTICS_PARAMS = {
   PRODUCT: "product",
   STORE: "store",
   LINK_TYPE: "link_type",
+  METHOD: "method",
   UTM_SOURCE: "utm_source",
   UTM_MEDIUM: "utm_medium",
   UTM_CAMPAIGN: "utm_campaign",
@@ -48,6 +54,17 @@ export const PAGES = {
   INTELYFLOW: "intelyflow",
   PORTFOLIO_PROJECTS: "portfolio_projects",
   PORTFOLIO_FOOTER: "portfolio_footer",
+  PORTFOLIO_HERO: "portfolio_hero",
+  PORTFOLIO_ABOUT: "portfolio_about",
+  PORTFOLIO_CONTACT: "portfolio_contact",
+  PORTFOLIO_NAVBAR: "portfolio_navbar",
+};
+
+export const CONTACT_METHODS = {
+  EMAIL: "email",
+  LINKEDIN: "linkedin",
+  GITHUB: "github",
+  X: "x",
 };
 
 export const LINK_TYPES = {

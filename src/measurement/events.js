@@ -87,3 +87,28 @@ export function trackOutboundClick({ product, page, linkType }) {
     ...getAttributionEventParams(),
   });
 }
+
+/**
+ * A way to reach Akil was clicked (email, LinkedIn, GitHub, X).
+ * @param {{ method: string, page: string }} options - see CONTACT_METHODS / PAGES
+ */
+export function trackContactClick({ method, page }) {
+  sendEvent(ANALYTICS_EVENTS.CONTACT_CLICK, {
+    [ANALYTICS_PARAMS.METHOD]: method,
+    [ANALYTICS_PARAMS.PAGE]: page,
+    ...getAttributionEventParams(),
+  });
+}
+
+/** The contact form was sent successfully. No form content is recorded. */
+export function trackContactFormSubmit() {
+  sendEvent(ANALYTICS_EVENTS.CONTACT_FORM_SUBMIT, getAttributionEventParams());
+}
+
+/** @param {{ page: string }} options */
+export function trackCvDownload({ page }) {
+  sendEvent(ANALYTICS_EVENTS.CV_DOWNLOAD, {
+    [ANALYTICS_PARAMS.PAGE]: page,
+    ...getAttributionEventParams(),
+  });
+}

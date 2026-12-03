@@ -1,4 +1,5 @@
 import { Link } from "react-scroll";
+import { CONTACT_METHODS, PAGES, trackContactClick } from "../measurement/index.js";
 
 const Hero = () => {
   return (
@@ -61,6 +62,7 @@ const Hero = () => {
             <nav className="flex gap-6 justify-center sm:justify-start" aria-label="Social links">
               <a
                 href="https://github.com/AK1239"
+                onClick={() => trackContactClick({ method: CONTACT_METHODS.GITHUB, page: PAGES.PORTFOLIO_HERO })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon group"
@@ -76,6 +78,7 @@ const Hero = () => {
               </a>
               <a
                 href="https://www.linkedin.com/in/akil-khatri-dev/"
+                onClick={() => trackContactClick({ method: CONTACT_METHODS.LINKEDIN, page: PAGES.PORTFOLIO_HERO })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon group"
@@ -87,6 +90,7 @@ const Hero = () => {
               </a>
               <a
                 href="mailto:akilkhatri235@gmail.com"
+                onClick={() => trackContactClick({ method: CONTACT_METHODS.EMAIL, page: PAGES.PORTFOLIO_HERO })}
                 className="social-icon group"
                 aria-label="Email Akil Khatri"
               >

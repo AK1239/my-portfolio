@@ -2,7 +2,7 @@
 
 All events include UTM parameters when present in the landing URL (session attribution).
 
-Register these **event-scoped custom dimensions** in GA4 Admin once (optional but recommended): `product`, `page`, `store`, `link_type`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`.
+Register these **event-scoped custom dimensions** in GA4 Admin once (optional but recommended): `product`, `page`, `store`, `link_type`, `method`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`.
 
 ## Events
 
@@ -13,6 +13,9 @@ Register these **event-scoped custom dimensions** in GA4 Admin once (optional bu
 | `pesatrack_page_view` | Same as above, **PesaTrack only** (legacy) | `product`, `page`, UTMs |
 | `store_click` | Google Play or App Store button | `store`, `product`, `page`, UTMs |
 | `outbound_click` | GitHub, website, demo, view project, etc. | `product`, `page`, `link_type`, UTMs |
+| `contact_click` | Email, LinkedIn, GitHub or X link clicked | `method`, `page`, UTMs |
+| `contact_form_submit` | Contact form sent successfully (no form content recorded) | UTMs |
+| `cv_download` | Resume / CV link clicked | `page`, UTMs |
 
 ## `product` values
 
@@ -22,7 +25,12 @@ Register these **event-scoped custom dimensions** in GA4 Admin once (optional bu
 
 - Product slug on detail pages: `pesatrack`, `ndotoni`, `intelyflow`
 - `portfolio_projects` — project card on home
+- `portfolio_hero`, `portfolio_about`, `portfolio_contact`, `portfolio_navbar` — the section the link sits in
 - `portfolio_footer` — “See all my projects”
+
+## `method` values (`contact_click`)
+
+- `email`, `linkedin`, `github`, `x`
 
 ## `link_type` values (`outbound_click`)
 
@@ -30,7 +38,7 @@ Register these **event-scoped custom dimensions** in GA4 Admin once (optional bu
 
 ## Suggested key events
 
-Mark as **key events** in GA4: `store_click`, optionally `product_page_view`.
+Mark as **key events** in GA4: `store_click`, `contact_form_submit`, `contact_click` (method = email), optionally `cv_download` and `product_page_view`.
 
 ## Funnel example (PesaTrack)
 

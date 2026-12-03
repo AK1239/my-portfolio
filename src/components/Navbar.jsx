@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { CSSTransition } from "react-transition-group";
 import { Link } from "react-scroll";
+import { PAGES, trackCvDownload } from "../measurement/index.js";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -48,6 +49,7 @@ const Navbar = () => {
               ))}
               <a
                 href="/akil-cv.pdf"
+                onClick={() => trackCvDownload({ page: PAGES.PORTFOLIO_NAVBAR })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nav-link cursor-pointer"
@@ -129,7 +131,8 @@ const Navbar = () => {
               </Link>
             ))}
             <a
-              href="/cv.pdf"
+              href="/akil-cv.pdf"
+              onClick={() => trackCvDownload({ page: PAGES.PORTFOLIO_NAVBAR })}
               target="_blank"
               rel="noopener noreferrer"
               className="nav-link block cursor-pointer"

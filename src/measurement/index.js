@@ -36,6 +36,7 @@ export {
   STORES,
   PAGES,
   LINK_TYPES,
+  CONTACT_METHODS,
   PRODUCT_ROUTE_MAP,
 } from "./constants.js";
 
@@ -52,4 +53,7 @@ export {
   trackPesaTrackPageView,
   trackStoreClick,
   trackOutboundClick,
+  trackContactClick,
+  trackContactFormSubmit,
+  trackCvDownload,
 } from "./events.js";

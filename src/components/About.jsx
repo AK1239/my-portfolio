@@ -10,6 +10,7 @@ import {
   SiNextdotjs,
 } from "react-icons/si";
 import { Link } from "react-scroll";
+import { PAGES, trackCvDownload } from "../measurement/index.js";
 
 const techStack = [
   {
@@ -88,6 +89,7 @@ const About = () => {
             <div className="flex gap-4 justify-center">
               <a
                 href="/akil-cv.pdf"
+                onClick={() => trackCvDownload({ page: PAGES.PORTFOLIO_ABOUT })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 rounded-button"

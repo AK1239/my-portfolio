@@ -12,7 +12,7 @@
 import { mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { ROUTES, SITE_URL } from "../src/seo/routes.js";
+import { ROUTES, SITE_URL, absoluteUrl } from "../src/seo/routes.js";
 import { buildHead, SEO_START, SEO_END } from "../src/seo/head.js";
 import { structuredDataFor } from "../src/seo/structuredData.js";
 
@@ -69,7 +69,7 @@ for (const route of ROUTES) {
 const urls = ROUTES.filter((r) => !r.noindex)
   .map(
     (r) =>
-      `  <url>\n    <loc>${SITE_URL}${r.path === "/" ? "/" : r.path}</loc>\n` +
+      `  <url>\n    <loc>${absoluteUrl(r.path)}</loc>\n` +
       (r.lastmod ? `    <lastmod>${r.lastmod}</lastmod>\n` : "") +
       (r.priority != null ? `    <priority>${r.priority.toFixed(1)}</priority>\n` : "") +
       `  </url>`

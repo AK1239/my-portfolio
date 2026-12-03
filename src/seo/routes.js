@@ -102,4 +102,9 @@ export const findRoute = (pathname) => {
   return ROUTES.find((r) => r.path === clean);
 };
 
-export const absoluteUrl = (path) => `${SITE_URL}${path === "/" ? "/" : path}`;
+/**
+ * Public URL of a route. Non-root paths end in "/" because that is the URL the
+ * host serves (it redirects /pesatrack to /pesatrack/), so canonicals, the
+ * sitemap and structured data must all use the same form.
+ */
+export const absoluteUrl = (path) => `${SITE_URL}${path === "/" || path.endsWith("/") ? path : `${path}/`}`;

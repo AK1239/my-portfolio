@@ -1,5 +1,5 @@
 import { FaGooglePlay, FaApple } from "react-icons/fa";
-import { trackStoreClick } from "../measurement/index.js";
+import { applyStoreAttribution, trackStoreClick } from "../measurement/index.js";
 import { STORES } from "../measurement/constants.js";
 
 /**
@@ -15,13 +15,15 @@ const StoreButtons = ({ playStore, appStore, size = "default", product, page }) 
   const isLarge = size === "large";
   const trackingEnabled = Boolean(product && page);
 
-  const handlePlayClick = () => {
+  const handlePlayClick = (event) => {
+    applyStoreAttribution(event.currentTarget, STORES.GOOGLE_PLAY);
     if (trackingEnabled) {
       trackStoreClick({ store: STORES.GOOGLE_PLAY, product, page });
     }
   };
 
-  const handleAppStoreClick = () => {
+  const handleAppStoreClick = (event) => {
+    applyStoreAttribution(event.currentTarget, STORES.APP_STORE);
     if (trackingEnabled) {
       trackStoreClick({ store: STORES.APP_STORE, product, page });
     }

@@ -1,4 +1,5 @@
 import { ATTRIBUTION_STORAGE_KEY, ANALYTICS_PARAMS } from "./constants.js";
+import { withStoreAttribution } from "./storeLinks.js";
 
 const UTM_QUERY_KEYS = [
   ANALYTICS_PARAMS.UTM_SOURCE,
@@ -99,4 +100,17 @@ export function getAttributionEventParams(search = window.location.search) {
   }
 
   return params;
+}
+
+/**
+ * Call from a store link's onClick, before the browser follows it: adds the
+ * session's UTMs to the link (Play `referrer`, App Store `ct`).
+ * @param {HTMLAnchorElement} anchor - event.currentTarget
+ * @param {"google_play" | "app_store"} store
+ */
+export function applyStoreAttribution(anchor, store) {
+  if (!anchor || typeof anchor.href !== "string") {
+    return;
+  }
+  anchor.href = withStoreAttribution(anchor.href, store, getAttribution());
 }

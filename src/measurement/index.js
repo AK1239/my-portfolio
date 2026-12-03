@@ -45,6 +45,7 @@ export {
   captureSessionAttribution,
   getAttribution,
   getAttributionEventParams,
+  applyStoreAttribution,
 } from "./utm.js";
 
 export {

@@ -4,6 +4,7 @@ import { FaGithub, FaExternalLinkAlt, FaGooglePlay, FaApple } from "react-icons/
 import {
   trackStoreClick,
   trackOutboundClick,
+  applyStoreAttribution,
   PAGES,
   PRODUCTS,
   STORES,
@@ -221,7 +222,10 @@ const Projects = () => {
                       href={project.playStoreLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => trackProjectStoreClick(project, STORES.GOOGLE_PLAY)}
+                      onClick={(event) => {
+                        applyStoreAttribution(event.currentTarget, STORES.GOOGLE_PLAY);
+                        trackProjectStoreClick(project, STORES.GOOGLE_PLAY);
+                      }}
                       className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors duration-300"
                     >
                       <FaGooglePlay /> Google Play
@@ -232,7 +236,10 @@ const Projects = () => {
                       href={project.appStoreLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => trackProjectStoreClick(project, STORES.APP_STORE)}
+                      onClick={(event) => {
+                        applyStoreAttribution(event.currentTarget, STORES.APP_STORE);
+                        trackProjectStoreClick(project, STORES.APP_STORE);
+                      }}
                       className="flex items-center gap-2 px-4 py-2 live-demo-button"
                     >
                       <FaApple /> App Store

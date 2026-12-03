@@ -19,7 +19,8 @@ const projects = [
     title: "IntelyFlow",
     description:
       "An intelligent stock and POS management system used to track inventory, make sales and get intelligent insights regarding your business. Transform your business with comprehensive modular platform featuring real-time analytics.",
-    image: "/images/intelyflow.png",
+    image: "/images/intelyflow.webp",
+    imageSize: [1600, 781],
     githubLink: null,
     liveLink: INTELYFLOW_LINKS.demo,
     detailPageLink: "/intelyflow",
@@ -32,7 +33,8 @@ const projects = [
     title: "PesaTrack",
     description:
       "A private, offline-first expense tracker and budget manager that helps you understand where your money goes. Track income and expenses, manage budgets, and gain spending insights—all without an account or cloud sync.",
-    image: "/images/pesatrack.png",
+    image: "/images/pesatrack.webp",
+    imageSize: [1024, 500],
     githubLink: null,
     liveLink: null,
     playStoreLink:
@@ -58,7 +60,8 @@ const projects = [
     title: "Ndotoni",
     description:
       "A mobile-first property rental platform built for Tanzania. Find verified rentals, browse listings on an interactive map, message landlords directly, and list your own property — all in one place.",
-    image: "/images/ndotoni.jpg",
+    image: "/images/ndotoni.webp",
+    imageSize: [1600, 862],
     githubLink: null,
     liveLink: NDOTONI_LINKS.website,
     detailPageLink: "/ndotoni",
@@ -153,6 +156,10 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={project.title}
+                      width={project.imageSize?.[0]}
+                      height={project.imageSize?.[1]}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-500"
                     />
                   </Link>
@@ -161,6 +168,10 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={project.title}
+                      width={project.imageSize?.[0]}
+                      height={project.imageSize?.[1]}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-500"
                     />
                   </div>

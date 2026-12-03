@@ -96,8 +96,12 @@ const PesaTrackPage = () => {
             >
               <div className="absolute inset-0 bg-lime-400/10 rounded-2xl blur-2xl scale-95" />
               <img
-                src="/images/pesatrack.png"
+                src="/images/pesatrack.webp"
                 alt="PesaTrack app preview"
+                width="1024"
+                height="500"
+                fetchPriority="high"
+                decoding="async"
                 className="relative w-full rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
               />
             </motion.div>

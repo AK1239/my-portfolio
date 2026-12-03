@@ -126,6 +126,9 @@ const About = () => {
                 <img
                   src="/images/udsm.webp"
                   alt="UDSM Logo"
+                  width="128"
+                  height="128"
+                  loading="lazy"
                   className="w-32 h-32 object-contain relative z-10"
                 />
               </div>

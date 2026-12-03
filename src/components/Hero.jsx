@@ -14,11 +14,12 @@ const Hero = () => {
             <div className="relative flex justify-center">
               <div className="absolute inset-0 bg-blue-600 rounded-full opacity-10 blur-3xl"></div>
               <img
-                src="/images/profile.png"
+                src="/images/profile.webp"
                 alt="Akil Khatri - Software Developer"
                 className="relative rounded-full w-48 h-48 sm:w-72 sm:h-72 object-cover mx-auto"
-                width="288"
-                height="288"
+                width="361"
+                height="382"
+                decoding="async"
                 loading="eager"
                 fetchPriority="high"
               />

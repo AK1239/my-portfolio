@@ -96,8 +96,12 @@ const NdotoniPage = () => {
             >
               <div className="absolute inset-0 bg-green-500/10 rounded-2xl blur-2xl scale-95" />
               <img
-                src="/images/ndotoni.jpg"
+                src="/images/ndotoni.webp"
                 alt="Ndotoni platform preview"
+                width="1600"
+                height="862"
+                fetchPriority="high"
+                decoding="async"
                 className="relative w-full rounded-2xl shadow-2xl shadow-black/40 ring-1 ring-white/10"
               />
             </motion.div>

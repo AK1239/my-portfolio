@@ -70,6 +70,7 @@ const Testimonials = () => {
                     <img
                       src={testimonial.image}
                       alt={testimonial.name}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -108,6 +109,7 @@ const Testimonials = () => {
                   <img
                     src={logo}
                     alt={`Company ${index + 1}`}
+                    loading="lazy"
                     className={`object-contain ${logo.includes("tma") ? "size-20" : "size-28"}`}
                   />
                 </motion.div>

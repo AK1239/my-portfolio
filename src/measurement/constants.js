@@ -52,6 +52,7 @@ export const PAGES = {
   PESATRACK: "pesatrack",
   NDOTONI: "ndotoni",
   INTELYFLOW: "intelyflow",
+  PESATRACK_CASE_STUDY: "pesatrack_case_study",
   PORTFOLIO_PROJECTS: "portfolio_projects",
   PORTFOLIO_FOOTER: "portfolio_footer",
   PORTFOLIO_HERO: "portfolio_hero",

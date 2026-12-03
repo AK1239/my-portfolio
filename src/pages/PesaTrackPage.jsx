@@ -145,7 +145,12 @@ const PesaTrackPage = () => {
 
       <footer className="relative z-10 border-t border-white/5 py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/40">
-          <p>PesaTrack by Akil Khatri</p>
+          <p>
+            PesaTrack by Akil Khatri ·{" "}
+            <Link to="/case-studies/pesatrack" className="hover:text-white/70 transition-colors">
+              Read the case study
+            </Link>
+          </p>
           <Link to="/" className="hover:text-white/70 transition-colors">
             akilkhatri.com
           </Link>

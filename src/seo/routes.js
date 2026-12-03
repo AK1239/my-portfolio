@@ -50,6 +50,21 @@ export const ROUTES = [
     priority: 0.9,
   },
   {
+    path: "/case-studies/pesatrack",
+    title: "PesaTrack Case Study: Building a Private, Offline Expense Tracker",
+    crumb: "PesaTrack case study",
+    description:
+      "How I designed and built PesaTrack, a no-account, local-first expense tracker for Android and iOS with Flutter, Riverpod and Hive.",
+    image: {
+      url: `${SITE_URL}/images/pesatrack.png`,
+      alt: "PesaTrack app preview",
+    },
+    ogType: "article",
+    article: { published: "2026-12-03" },
+    lastmod: "2026-12-03",
+    priority: 0.8,
+  },
+  {
     path: "/ndotoni",
     title: "Ndotoni | Find Rental Homes in Tanzania",
     description:

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa";
@@ -31,13 +30,6 @@ const fadeUp = {
 };
 
 const PesaTrackPage = () => {
-  useEffect(() => {
-    document.title = "PesaTrack | Private Expense Tracker";
-    return () => {
-      document.title = "Akil Khatri | Full Stack Software Developer";
-    };
-  }, []);
-
   return (
     <div
       className="min-h-screen bg-[#0a0f1e] text-white overflow-x-hidden"

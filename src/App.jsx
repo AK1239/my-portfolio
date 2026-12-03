@@ -5,8 +5,12 @@ import HomePage from "./pages/HomePage";
 import PesaTrackPage from "./pages/PesaTrackPage";
 import NdotoniPage from "./pages/NdotoniPage";
 import IntelyflowPage from "./pages/IntelyflowPage";
+import NotFoundPage from "./pages/NotFoundPage";
+import useRouteSeo from "./seo/useRouteSeo.js";
 
 function App() {
+  useRouteSeo();
+
   return (
     <>
       <ScrollToTop />
@@ -16,6 +20,7 @@ function App() {
         <Route path="/intelyflow" element={<IntelyflowPage />} />
         <Route path="/pesatrack" element={<PesaTrackPage />} />
         <Route path="/ndotoni" element={<NdotoniPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   );

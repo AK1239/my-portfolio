@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowLeft, FaExternalLinkAlt } from "react-icons/fa";
@@ -31,13 +30,6 @@ const fadeUp = {
 };
 
 const IntelyflowPage = () => {
-  useEffect(() => {
-    document.title = "IntelyFlow | Business Management Platform";
-    return () => {
-      document.title = "Akil Khatri | Full Stack Software Developer";
-    };
-  }, []);
-
   return (
     <div
       className="min-h-screen bg-[#0a0e18] text-white overflow-x-hidden"

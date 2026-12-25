@@ -32,7 +32,7 @@ Verify in a production build log that the build completed after the env change. 
 
 | Step | Action | Expected |
 |------|--------|----------|
-| 1.1 | Rename or remove `VITE_GA_MEASUREMENT_ID` in `.env.local`, restart `npm run dev` | No console errors; no events in DebugView |
+| 1.1 | Rename or remove `VITE_GA_MEASUREMENT_ID` in `.env.local`, restart `pnpm dev` | No console errors; no events in DebugView |
 
 Restore `.env.local` before continuing.
 
@@ -42,7 +42,7 @@ Restore `.env.local` before continuing.
 
 | Step | Action | Expected |
 |------|--------|----------|
-| 2.1 | `npm run dev` → open `http://localhost:5173/pesatrack` | DebugView: `page_view` with page `/pesatrack` |
+| 2.1 | `pnpm dev` → open `http://localhost:5173/pesatrack` | DebugView: `page_view` with page `/pesatrack` |
 | 2.2 | Same visit | DebugView: `pesatrack_page_view` with `page=pesatrack` |
 | 2.3 | Production: open `https://akilkhatri.com/pesatrack` | GA4 **Realtime** shows active user; events within ~30s |
 

@@ -1,6 +1,6 @@
 # SEO and pre-rendering
 
-`npm run build` = `vite build` (client) + `vite build --ssr` (server bundle) + `scripts/prerender.mjs`.
+`pnpm build` = `vite build` (client) + `vite build --ssr` (server bundle) + `scripts/prerender.mjs`.
 
 The script renders every route in `src/seo/routes.js` to static HTML with its own
 `<head>` (title, description, canonical, Open Graph/Twitter, JSON-LD from

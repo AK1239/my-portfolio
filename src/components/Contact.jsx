@@ -57,7 +57,7 @@ const Contact = () => {
   };
 
   // Status message component
-  const StatusMessage = () => {
+  const renderStatusMessage = () => {
     if (!status) return null;
 
     const messages = {
@@ -155,7 +155,7 @@ const Contact = () => {
               >
                 {status === "sending" ? "Sending..." : "Send Message"}
               </button>
-              <StatusMessage />
+              {renderStatusMessage()}
             </form>
           </motion.div>
 

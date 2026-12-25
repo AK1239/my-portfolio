@@ -1,9 +1,9 @@
 [build]
-  command = "npm ci && npm run build"
+  command = "pnpm run build"
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
 # Visitors have tried /cv.pdf; the CV lives at /akil-cv.pdf.
 [[redirects]]

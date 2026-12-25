@@ -16,6 +16,7 @@ const Footer = () => {
           <div className="flex gap-6">
             <a
               href="https://github.com/AK1239"
+              aria-label="Visit Akil Khatri's GitHub profile"
               onClick={() => trackContactClick({ method: CONTACT_METHODS.GITHUB, page: PAGES.PORTFOLIO_FOOTER })}
               target="_blank"
               rel="noopener noreferrer"
@@ -25,6 +26,7 @@ const Footer = () => {
             </a>
             <a
               href="https://x.com/_akil_khatri"
+              aria-label="Visit Akil Khatri's X profile"
               onClick={() => trackContactClick({ method: CONTACT_METHODS.X, page: PAGES.PORTFOLIO_FOOTER })}
               target="_blank"
               rel="noopener noreferrer"
@@ -34,6 +36,7 @@ const Footer = () => {
             </a>
             <a
               href="https://www.linkedin.com/in/akil-khatri-dev/"
+              aria-label="Visit Akil Khatri's LinkedIn profile"
               onClick={() => trackContactClick({ method: CONTACT_METHODS.LINKEDIN, page: PAGES.PORTFOLIO_FOOTER })}
               target="_blank"
               rel="noopener noreferrer"

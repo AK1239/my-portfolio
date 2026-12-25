@@ -15,7 +15,9 @@ const MeasurementRouteListener = () => {
     const pathWithSearch = `${location.pathname}${location.search}`;
     trackPageView(pathWithSearch);
 
-    const product = PRODUCT_ROUTE_MAP[location.pathname];
+    // The host serves product pages with a trailing slash (/pesatrack/).
+    const route = location.pathname.replace(/(.)\/+$/, "$1");
+    const product = PRODUCT_ROUTE_MAP[route];
     if (product) {
       trackProductPageView({ product, page: product });
     }

@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Visitors have tried /cv.pdf; the CV lives at /akil-cv.pdf.
+[[redirects]]
+  from = "/cv.pdf"
+  to = "/akil-cv.pdf"
+  status = 301

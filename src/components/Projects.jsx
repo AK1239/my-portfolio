@@ -37,10 +37,8 @@ const projects = [
     imageSize: [1024, 500],
     githubLink: null,
     liveLink: null,
-    playStoreLink:
-      "https://play.google.com/store/apps/details?id=com.akil.financetracker.finance_tracker",
-    appStoreLink: "https://apps.apple.com/tz/app/pesatrack/id6805447133",
     detailPageLink: "/pesatrack",
+    showViewProject: true,
     analyticsProduct: PRODUCTS.PESATRACK,
     techStack: ["Flutter", "Riverpod"],
   },
@@ -50,7 +48,7 @@ const projects = [
     description:
       "A full-stack application that provides real-time monitoring of network devices. Seamlessly add your network devices, connect switches and monitor your network in real-time!",
     image: "/images/network-monitoring.webp",
-    githubLink: "https://github.com/AK1239/network-ping-app",
+    githubLink: null,
     liveLink: "https://youtu.be/y7o3MDPGLYY",
     analyticsProduct: PRODUCTS.NETWORK_MONITORING,
     techStack: ["React", "Express", "PostgreSQL", "Node.js"],
